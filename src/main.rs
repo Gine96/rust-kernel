@@ -8,5 +8,4 @@ pub mod print;
 
 fn main() {
     println!("Hello, Rust kernel!");
-    panic!("This is a panic message from the kernel.");
 }

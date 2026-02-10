@@ -6,5 +6,7 @@ use crate::print;
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
     print!("Kernel panic: {}\n", _info);
-    loop {}
+    unsafe {
+        core::arch::asm!("wfi", options(noreturn));
+    }
 }
