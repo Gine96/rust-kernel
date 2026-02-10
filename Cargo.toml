@@ -1,0 +1,22 @@
+[package]
+name = "rust-kernel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[profile.dev]
+panic = "abort" # disable stack unwinding on panic
+opt-level = 0 # No optimizations for debug builds
+debug = true # Include debug info for GDB or logging
+
+[profile.release]
+panic = "abort" # disable stack unwinding on panic
+opt-level = 3 # Highest optimization for performance (release builds)
+lto = true # Link-time optimization
+debug = false
+
+[[bin]]
+name = "rust-kernel"
+test = false
+bench = false
